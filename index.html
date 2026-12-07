@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal Academic & Systems Engineering Webpage - Networking and Distributed Computing (CSI205TC)" />
+  <title>BluesBlue | Networking &amp; Distributed Computing Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span>bluesblue320-hue.github.io</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#protocols">Protocol Stack</a>
+        <a href="#telemetry">Live Telemetry</a>
+      </nav>
+      <button id="themeToggle" class="btn-outline" type="button" aria-label="Toggle color theme">
+        Light / Dark
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero container">
+      <div class="hero-content">
+        <span class="badge">XJTLU &middot; Academy of AIAT &middot; CSI205TC</span>
+        <h1>Distributed Systems &amp; Network Engineering Portfolio</h1>
+        <p class="subtitle">
+          Undergraduate researcher and software engineer focusing on computer networks,
+          transport-layer protocol behavior, distributed data processing (Hadoop &amp; Apache Spark),
+          and scalable machine learning pipelines.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#projects">Explore Projects</a>
+          <a class="btn-secondary" href="https://github.com/bluesblue320-hue" target="_blank" rel="noopener noreferrer">
+            GitHub Profile &rarr;
+          </a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-header">
+          <span class="dot red"></span>
+          <span class="dot amber"></span>
+          <span class="dot green"></span>
+          <span class="card-title">endpoint_status.json</span>
+        </div>
+        <pre class="code-block"><code>{
+  "host": "bluesblue320-hue.github.io",
+  "platform": "GitHub Pages Global CDN",
+  "transport": "TCP + TLS 1.3",
+  "application": "HTTPS (HTTP/2)",
+  "module": "CSI205TC Coursework",
+  "status": "ONLINE"
+}</code></pre>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="section-header">
+        <h2>About &amp; Technical Focus</h2>
+        <p>Bridging low-level network communication protocols with large-scale distributed computation.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Affiliation</span>
+          <strong>Xi'an Jiaotong-Liverpool University</strong>
+          <span class="stat-note">Academy of Artificial Intelligence &amp; Advanced Technology</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Core Stack</span>
+          <strong>Python &middot; Java &middot; Spark &middot; Hadoop</strong>
+          <span class="stat-note">Socket APIs, MapReduce, RDD/DataFrame, MLlib</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Diagnostics</span>
+          <strong>Wireshark &middot; ICMP &middot; DNS &middot; TLS</strong>
+          <span class="stat-note">Packet inspection, latency profiling &amp; route tracing</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-header">
+        <h2>Featured Systems Projects</h2>
+        <p>Key engineering implementations across networking and distributed computing.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <span class="tag">Transport Layer</span>
+          <h3>TCP vs. UDP Real-Time Video Streaming</h3>
+          <p>
+            Custom Python socket streaming architecture comparing length-prefixed reliable TCP streams
+            against chunked, low-latency UDP datagrams with packet-level Wireshark analysis.
+          </p>
+          <ul class="meta-list">
+            <li>Framing: <code>struct.pack</code> headers &amp; sequence numbers</li>
+            <li>Metrics: End-to-end frame latency, throughput, delivery ratio</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <span class="tag">Distributed Paradigms</span>
+          <h3>Pure-Python &amp; Cluster MapReduce Engines</h3>
+          <p>
+            From-scratch standard-library MapReduce pipeline contrasted against Apache Hadoop MapReduce
+            and Apache Spark in-memory DAG execution on identical text corpora.
+          </p>
+          <ul class="meta-list">
+            <li>Stages: Input Split &rarr; Map &rarr; Shuffle/Sort &rarr; Reduce</li>
+            <li>Evaluation: Execution time, I/O overhead &amp; code complexity</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <span class="tag">Distributed ML</span>
+          <h3>Scalable Classification with Spark MLlib</h3>
+          <p>
+            End-to-end distributed machine learning workflow incorporating DataFrame exploration,
+            categorical encoding, feature scaling, model training, and ROC/F1 evaluation.
+          </p>
+          <ul class="meta-list">
+            <li>Pipeline: <code>StringIndexer</code>, <code>VectorAssembler</code>, <code>StandardScaler</code></li>
+            <li>Models: Logistic Regression &amp; Random Forest Classifier</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="protocols" class="section container">
+      <div class="section-header">
+        <h2>Interactive TCP/IP Protocol Stack Explorer</h2>
+        <p>Select each layer involved when your browser loads this GitHub Pages website.</p>
+      </div>
+      <div class="protocol-explorer">
+        <div class="layer-tabs" role="tablist">
+          <button class="layer-btn active" data-layer="app" type="button">Application (DNS / HTTPS)</button>
+          <button class="layer-btn" data-layer="transport" type="button">Transport (TCP / TLS)</button>
+          <button class="layer-btn" data-layer="network" type="button">Internet (IPv4 / ICMP)</button>
+          <button class="layer-btn" data-layer="link" type="button">Network Access (Ethernet / Wi-Fi)</button>
+        </div>
+        <div id="layerDetail" class="layer-detail">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <section id="telemetry" class="section container">
+      <div class="section-header">
+        <h2>Browser Navigation Timing Telemetry</h2>
+        <p>Live client-side measurements captured via the W3C PerformanceNavigationTiming API for this session.</p>
+      </div>
+      <div class="telemetry-grid">
+        <div class="telemetry-item">
+          <span class="telemetry-name">Resolved Host</span>
+          <strong id="telHost">--</strong>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-name">Protocol</span>
+          <strong id="telProto">--</strong>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-name">DNS Lookup</span>
+          <strong id="telDns">-- ms</strong>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-name">TCP + TLS Handshake</span>
+          <strong id="telTcp">-- ms</strong>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-name">Time to First Byte (TTFB)</span>
+          <strong id="telTtfb">-- ms</strong>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-name">DOM Complete</span>
+          <strong id="telLoad">-- ms</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 bluesblue320-hue &middot; CSI205TC Networking and Distributed Computing</span>
+      <span>Hosted on GitHub Pages (<code>github.io</code>)</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
